@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Fitness • Alan Neves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #060606;
+            --panel: #0d0f10;
+            --muted: #bfc4c6;
+            --accent: #7CFF4D;
+            --accent-dark: #5ac732;
+            --accent-gradient: linear-gradient(135deg, #7CFF4D, #4cd964);
+            --white: #ffffff;
+            --card-border: rgba(255,255,255,0.04);
+            --radius: 16px;
+            --maxw: 1080px;
+            --text-gradient: linear-gradient(135deg, #7CFF4D, #4cd964);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', system-ui, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .container {
+            width: 94%;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 0;
+        }
+        
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            background: var(--accent-gradient);
+            color: #06220b;
+        }
+        
+        .brand h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .brand p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .nav a.cta {
+            background: var(--accent-gradient);
+            color: #06220b;
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 10px 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav a.cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 255, 77, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 28px;
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+            border: 1px solid var(--card-border);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124,255,77,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-size: 32px;
+            line-height: 1.2;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            color: var(--muted);
+            margin: 10px 0 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .hero .cta-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--accent-gradient);
+            color: #07220b;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 255, 77, 0.3);
+        }
+        
+        .btn.secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(124,255,77,0.2);
+        }
+        
+        .btn.secondary:hover {
+            background: rgba(124,255,77,0.1);
+            box-shadow: 0 6px 20px rgba(124, 255, 77, 0.1);
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 28px;
+            padding: 22px;
+            background: transparent;
+            border-radius: var(--radius);
+        }
+        
+        .kicker {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--white);
+            font-size: 24px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .lead {
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        /* Pain Points */
+        .pain {
+            background: linear-gradient(180deg, rgba(255,255,255,0.005), transparent);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.02);
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        .pain ul {
+            margin-left: 20px;
+        }
+        
+        .pain li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .pain li::marker {
+            color: var(--accent);
+        }
+        
+        /* Benefits Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .card {
+            background: var(--panel);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: rgba(124,255,77,0.1);
+        }
+        
+        .card h3 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            font-size: 20px;
+        }
+        
+        .card p {
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+        
+        /* Plans */
+        .plans {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .plan {
+            background: var(--panel);
+            padding: 22px;
+            border-radius: var(--radius);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: rgba(124,255,77,0.1);
+        }
+        
+        .plan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+        
+        .plan h3 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--white);
+        }
+        
+        .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: var(--accent);
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .price .pre {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-size: 18px;
+        }
+        
+        .features {
+            color: var(--muted);
+            margin: 12px 0 0;
+            padding-left: 20px;
+            flex-grow: 1;
+        }
+        
+        .features li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .features li::marker {
+            color: var(--accent);
+        }
+        
+        /* Compare Table */
+        .compare {
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.02);
+            color: var(--muted);
+            overflow-x: auto;
+        }
+        
+        .compare table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        .compare th, .compare td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            text-align: left;
+        }
+        
+        .compare th {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 12px 0;
+            scrollbar-width: thin;
+        }
+        
+        .testimonials::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .testimonials::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .t {
+            min-width: 280px;
+            background: #0b0f14;
+            border-radius: var(--radius);
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .t strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+        
+        .t p {
+            color: var(--muted);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .t .rating {
+            color: #ffc107;
+            margin-top: 12px;
+        }
+        
+        .cta-final {
+            margin-top: 24px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        
+        /* Terms */
+        .terms {
+            background: rgba(255,255,255,0.02);
+            padding: 20px;
+            border-radius: var(--radius);
+            color: var(--muted);
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.02);
+            line-height: 1.6;
+        }
+        
+        .terms ol {
+            padding-left: 20px;
+        }
+        
+        .terms li {
+            margin-bottom: 10px;
+        }
+        
+        /* Sticky WhatsApp */
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--accent-gradient);
+            color: #06220b;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+        }
+        
+        .whatsapp a {
+            color: #06220b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 24px;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .plans {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .plans {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .hero {
+                flex-direction: row;
+                align-items: center;
+                padding: 40px;
+            }
+            
+            .hero .hero-copy {
+                flex: 1;
+            }
+            
+            .hero .hero-visual {
+                width: 280px;
+                height: 340px;
+                border-radius: var(--radius);
+                overflow: hidden;
+                border: 1px solid rgba(255,255,255,0.03);
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Floating elements */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">AN</div>
+            <div style="flex:1">
+                <div class="brand">
+                    <h1>Alan Neves</h1>
+                    <p>Consultoria Online • Transforme seu corpo em casa</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('planos')" class="cta">Planos</a>
+                <a href="#" onclick="showPage('sobre')">Sobre</a>
+                <a href="#" onclick="showPage('regras')">Regras</a>
+            </nav>
+        </header>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-copy">
+                    <h1 class="animate">Pare de treinar no escuro. <span class="floating" style="display:inline-block;">Tenha um plano feito para você.</span></h1>
+                    <p class="lead animate delay-1">Se você se dedica, mas não vê resultado, você está fazendo o mesmo que sempre fez. Vamos mudar isso com um treino 100% individualizado, entregue no app, com suporte real e ajustes quando você precisar.</p>
+                    <div class="cta-row animate delay-2">
+                        <a class="btn" href="#" onclick="showPage('planos')"><i class="fas fa-dumbbell"></i> Quero meu treino</a>
+                        <a class="btn secondary" href="#" onclick="showPage('sobre')"><i class="fas fa-user"></i> Conhecer Alan</a>
+                    </div>
+                </div>
+                <div class="hero-visual animate delay-3" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Mulher se exercitando em casa" style="width:100%;height:100%;object-fit:cover;border-radius:12px">
+                </div>
+            </section>
+
+            <section class="section animate">
+                <div class="kicker">VOCÊ NÃO ESTÁ SOZINHO</div>
+                <div class="h2">Você Se Identifica Com Alguma Dessas Situações?</div>
+                <div class="pain card">
+                    <ul>
+                        <li><i class="fas fa-times-circle" style="color:var(--accent); margin-right:8px;"></i> Treinar muito e não ver resultado no espelho.</li>
+                        <li><i class="fas fa-times-circle" style="color:var(--accent); margin-right:8px;"></i> Seguir treinos prontos que não consideram sua rotina e equipamentos.</li>
+                        <li><i class="fas fa-times-circle" style="color:var(--accent); margin-right:8px;"></i> Sentir insegurança na execução e medo de se machucar.</li>
+                        <li><i class="fas fa-times-circle" style="color:var(--accent); margin-right:8px;"></i> Falta de consistência por não ter acompanhamento ou motivação.</li>
+                        <li><i class="fas fa-times-circle" style="color:var(--accent); margin-right:8px;"></i> Tem uma rotina sem horário fixo pra treinar mas quer um acompanhamento para ter resultados mais consistentes.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section animate">
+                <div class="kicker">O QUE VOCÊ GANHA</div>
+                <div class="h2">Resultados reais, sem enrolação</div>
+                <div class="grid">
+                    <div class="card">
+                        <h3><i class="fas fa-dumbbell"></i> Treino 100% personalizado</h3>
+                        <p>Planejamento feito com base na sua avaliação, objetivos e rotina. Treinos que se adaptam à sua realidade.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fab fa-whatsapp"></i> Suporte direto no WhatsApp</h3>
+                        <p>Correções, dúvidas e ajustes rápidos para você evoluir sem perder tempo. Suporte humanizado e eficiente.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-mobile-alt"></i> Entrega organizada no app</h3>
+                        <p>Seu treino pronto, com vídeos e instruções, fácil de seguir e acompanhar. Tudo na palma da sua mão.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section animate">
+                <div class="kicker">RESULTADOS REAIS</div>
+                <div class="h2">O que minhas alunas dizem</div>
+                <p class="lead">Algumas alunas que passaram pela consultoria e alcançaram presença e forma que antes pareciam impossíveis.</p>
+                <div class="testimonials">
+                    <div class="t">
+                        <strong>Gisele</strong>
+                        <p>“Estou amando os treinos. Senti diferença no glúteo e nas pernas. Em apenas 2 meses já vejo resultados incríveis!”</p>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    <div class="t">
+                        <strong>Andreia</strong>
+                        <p>“Treinos pesados, objetivos e eficazes. Muito gratidão! Finalmente encontrei um método que funciona para minha rotina.”</p>
+                        <div class="rating">★★★★★</div>
+                    </div>
+                    <div class="t">
+                        <strong>Ellen</strong>
+                        <p>“Estou tão feliz, saí da casa dos 70 — evoluindo a cada semana. O acompanhamento fez toda a diferença para mim.”</p>
+                        <div class="rating">★★★★☆</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section animate">
+                <div class="kicker">DÚVIDAS FREQUENTES</div>
+                <div class="h2">Perguntas frequentes</div>
+                <div class="grid">
+                    <div class="card">
+                        <h3><i class="fas fa-question-circle"></i> Preciso ser experiente na academia?</h3>
+                        <p>Não. Os treinos são adaptados ao seu nível — iniciante, intermediário ou avançado. Eu te ensino tudo do zero se necessário.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-question-circle"></i> Caso eu não me adapte com o método?</h3>
+                        <p>Caso não se adapte basta solicitar seu reembolso que devolvo todo seu dinheiro de volta sem nenhuma burocracia!</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-question-circle"></i> Como funciona o suporte?</h3>
+                        <p>Todo pelo WhatsApp; correções, orientações e envio de materiais quando necessário. Respondo em até 24h.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PLANOS PAGE -->
+        <div id="planos" class="page">
+            <section class="section animate">
+                <div class="kicker">OFERTA EXCLUSIVA</div>
+                <div class="h2">Escolha o plano certo pra sua realidade</div>
+                <p class="lead">Aqui estão as opções testadas com meus alunos — mantenha o foco e escolha aquela que melhor resolve sua dor hoje.</p>
+
+                <div class="plans">
+                    <div class="plan">
+                        <div>
+                            <h3>Plano Básico</h3>
+                            <div class="price"><span class="price pre">R$ 279</span> R$ 233,00</div>
+                            <ul class="features">
+                                <li>1 avaliação física completa (anamnese)</li>
+                                <li>Treino 100% individualizado válido por até 60 dias</li>
+                                <li>Suporte via WhatsApp durante a validade</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:16px">
+                            <a class="btn" href="https://wa.me/5531984346188?text=Ol%C3%A1%2C%20quero%20adquirir%20o%20Plano%20B%C3%A1sico"><i class="fas fa-shopping-cart"></i> Quero este plano</a>
+                        </div>
+                    </div>
+
+                    <div class="plan">
+                        <div>
+                            <h3>Plano Intermediário</h3>
+                            <div class="price"><span class="price pre">R$ 499</span> R$ 404,00</div>
+                            <ul class="features">
+                                <li>2 avaliações físicas (inicial + atualização)</li>
+                                <li>Dois treinos (cada um válido por até 60 dias)</li>
+                                <li>Programação de até 4 meses</li>
+                                <li>Suporte via WhatsApp durante todo o período</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:16px">
+                            <a class="btn" href="https://wa.me/5531984346188?text=Ol%C3%A1%2C%20quero%20adquirir%20o%20Plano%20Intermedi%C3%A1rio"><i class="fas fa-shopping-cart"></i> Quero este plano</a>
+                        </div>
+                    </div>
+
+                    <div class="plan">
+                        <div>
+                            <h3>Plano Premium</h3>
+                            <div class="price">de R$ 189,00 por R$ 159,00 / mês <span style="color:var(--muted);font-size:12px">promoção</span></div>
+                            <ul class="features">
+                                <li>Treinos atualizados todo mês no app</li>
+                                <li>1 avaliação física a cada 30 dias</li>
+                                <li>Ajustes ilimitados sempre que precisar</li>
+                                <li>Suporte contínuo via WhatsApp</li>
+                                <li>Cancelamento simples, sem burocracia</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:16px">
+                            <a class="btn" href="https://wa.me/5531984346188?text=Ol%C3%A1%2C%20quero%20adquirir%20o%20Plano%20Premium"><i class="fas fa-shopping-cart"></i> Quero este plano</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compare" style="margin-top:24px">
+                    <h4 style="margin:0 0 12px;color:var(--accent)">Qual é melhor para mim?</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Plano Básico</th>
+                                <th>Plano Intermediário</th>
+                                <th>Plano Premium</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:700">Validade</td>
+                                <td>30–60 dias</td>
+                                <td>Até 4 meses</td>
+                                <td>Atualizado mensalmente</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700">Avaliação</td>
+                                <td>1 avaliação</td>
+                                <td>2 avaliações</td>
+                                <td>1 a cada 30 dias</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700">Ajustes</td>
+                                <td>Até 7 dias</td>
+                                <td>Até 7 dias por treino</td>
+                                <td>Ilimitados</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700">Suporte</td>
+                                <td>Durante validade</td>
+                                <td>Durante todo o período</td>
+                                <td>Contínuo via WhatsApp</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700">Preço</td>
+                                <td>R$ 233,00</td>
+                                <td>R$ 404,00</td>
+                                <td>R$ 159/mês</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cta-final">
+                    <p style="color:var(--muted)">Ainda em dúvida? Escolha conforme seu objetivo:</p>
+                    <p style="margin-top:12px">
+                        <strong style="color:var(--accent)">Teste rápido:</strong> Plano Básico — para quem quer experimentar. 
+                        <strong style="color:var(--accent)">Consistência:</strong> Plano Intermediário — para evolução em médio prazo. 
+                        <strong style="color:var(--accent)">Transformação real:</strong> Plano Premium — para quem não quer parar até alcançar o objetivo.
+                    </p>
+                    <div style="margin-top:16px">
+                        <a class="btn" href="https://wa.me/5531984346188?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20os%20planos"><i class="fab fa-whatsapp"></i> Falar com Alan</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SOBRE PAGE -->
+        <div id="sobre" class="page">
+            <section class="section animate">
+                <div class="kicker">CONHEÇA SEU PERSONAL</div>
+                <div class="h2">Quem é Alan Fit</div>
+                
+                <div class="grid" style="grid-template-columns: 1fr 2fr; gap: 30px; align-items: center;">
+                    <div class="card" style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Alan Neves" style="width: 100%; border-radius: var(--radius); margin-bottom: 20px;">
+                        <h3>Alan Neves</h3>
+                        <p style="color: var(--accent); font-weight: 600;">Personal Trainer & Coach</p>
+                    </div>
+                    
+                    <div class="card">
+                        <p class="lead">Há mais de 4 anos transformando vidas através do fitness, decidi me dedicar à consultoria online para alcançar mais pessoas que desejam evoluir em sua jornada fitness, mas não têm tempo ou acesso a um acompanhamento personalizado e na maioria das vezes não tem condições de pagar um personal de forma presencial.</p>
+                        
+                        <h3 style="margin-top: 20px;"><i class="fas fa-graduation-cap"></i> Minha Capacitação</h3>
+                        <ul class="features">
+                            <li>Bacharelado em Educação Física</li>
+                            <li>Em curso atualmente em especialização em Musculação Avançada</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 20px;"><i class="fas fa-heart"></i> Por que escolhi o atendimento online?</h3>
+                        <p>Percebi que muitas pessoas precisavam de orientação especializada, mas não tinham uma instrução clara de um treino que fosse estruturado para ajudar a conseguir os resultados que desejavam e viviam pegando treinos prontos e genéricos na internet ou não podiam ter um personal presencial. A consultoria online quebra essas barreiras, levando assessoria de qualidade para qualquer um seja aquela pessoa que está iniciando agora na academia assim como quem já pratica atividade física, além de treinar com flexibilidade de horários e acompanhamento verdadeiramente personalizado.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- REGRAS PAGE -->
+        <div id="regras" class="page">
+            <section class="section animate">
+                <div class="kicker">TERMOS E CONDIÇÕES</div>
+                <div class="h2">Transparência e clareza em nossa parceria</div>
+                
+                <div class="terms">
+                    <h3>Regras Gerais de Contratação</h3>
+                    <ol>
+                        <li><strong>Validade dos Treinos</strong><br>
+                            Planos básico: tem validade de 60 dias a partir da data de entrega.<br>
+                            Planos Intermediário: cada treino tem validade de 60 dias.<br>
+                            Plano premium: O treino é atualizado mensalmente enquanto a assinatura estiver ativa.
+                        </li>
+                        <li><strong>Avaliações Físicas</strong><br>
+                            Plano básico: Direito a 1 avaliação física completa para montagem do treino.<br>
+                            Plano intermediário: Direito a 2 avaliações físicas (inicial + atualização em até 60 dias).<br>
+                            Plano premium: Direito a 1 nova avaliação a cada 30 dias de assinatura ativa.
+                        </li>
+                        <li><strong>Ajustes no Treino</strong><br>
+                            Planos básico e intermediário: Após a entrega, você tem 7 dias para solicitar ajustes básicos gratuitos.<br>
+                            Plano premium: Ajustes ilimitados durante todo o período de assinatura ativa.
+                        </li>
+                        <li><strong>Prazo de Entrega</strong><br>
+                            Após preenchimento completo do questionário de avaliação, seu treino será disponibilizado no aplicativo em até 5 dias úteis.
+                        </li>
+                        <li><strong>Suporte via WhatsApp</strong><br>
+                            Planos básico e intermediário: Suporte disponível durante toda a validade do de cada plano contratado.<br>
+                            Assinatura: Suporte contínuo via WhatsApp durante todo o período da assinatura ativa.
+                        </li>
+                        <li><strong>Cancelamento e Reembolso</strong><br>
+                            De acordo com o Código de Defesa do Consumidor, você tem até 7 dias após a compra para solicitar cancelamento e reembolso integral.<br>
+                            Para o plano premium com assinatura recorrente, o cancelamento pode ser feito a qualquer momento mas sempre com aviso prévio de 7 dias antes da próxima renovação da assinatura, sem taxas ou burocracia.
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>©️ 2025 Alan Neves • Consultoria Online — Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <div class="whatsapp">
+        <a href="https://wa.me/5531984346188?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20consultoria" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').substring(1);
+                const target = document.getElementById(id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transition = 'opacity 0.8s ease-out';
+                observer.observe(el);
+            });
+        });
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
